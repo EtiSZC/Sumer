@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a20"/><stop offset="1" stop-color="#1b1410"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c466"/><stop offset="1" stop-color="#c18d2c"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#clay)"/>
+  <rect x="28" y="28" width="456" height="456" rx="86" fill="none" stroke="#6e5424" stroke-width="6"/>
+  <g fill="url(#gold)" stroke="#1b1410" stroke-width="2" stroke-linejoin="round">
+    <polygon points="406.0,232.0 388.0,256.0 406.0,280.0 266.0,256.0"/>
+    <polygon points="379.0,345.1 349.3,349.3 345.1,379.0 263.1,263.1"/>
+    <polygon points="280.0,406.0 256.0,388.0 232.0,406.0 256.0,266.0"/>
+    <polygon points="166.9,379.0 162.7,349.3 133.0,345.1 248.9,263.1"/>
+    <polygon points="106.0,280.0 124.0,256.0 106.0,232.0 246.0,256.0"/>
+    <polygon points="133.0,166.9 162.7,162.7 166.9,133.0 248.9,248.9"/>
+    <polygon points="232.0,106.0 256.0,124.0 280.0,106.0 256.0,246.0"/>
+    <polygon points="345.1,133.0 349.3,162.7 379.0,166.9 263.1,248.9"/>
+  </g>
+  <circle cx="256" cy="256" r="14" fill="#2f5fa8"/>
+</svg>

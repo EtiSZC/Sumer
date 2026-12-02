@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sumer — Traducteur Français ⇄ Sumérien</title>
+<meta name="description" content="Traduisez du français vers le sumérien (cunéiforme et phonétique) et inversement. Dictée vocale, hors-ligne.">
+<meta name="theme-color" content="#1b1410">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sumer">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-glyph cuneiform" aria-hidden="true">𒀭𒈗</span><h1>Sumer</h1></div>
+    <button class="icon-btn" id="btn-install" hidden aria-label="Installer l'application">Installer</button>
+    <button class="icon-btn" id="btn-about" aria-label="À propos et grammaire">?</button>
+  </header>
+
+  <main class="main">
+    <section class="lang-switch" aria-label="Sens de traduction">
+      <span class="lang" id="lang-from">Français</span>
+      <button class="swap" id="btn-swap" aria-label="Inverser les langues">⇄</button>
+      <span class="lang" id="lang-to">Sumérien</span>
+    </section>
+
+    <section class="card input-card">
+      <label for="input" class="sr-only">Texte à traduire</label>
+      <textarea id="input" rows="4" placeholder="Écrivez ou dictez une phrase…" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+      <div class="input-actions">
+        <button class="mic" id="btn-mic" aria-label="Dicter à la voix" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+          <span id="mic-label">Dicter</span>
+        </button>
+        <button class="ghost" id="btn-clear" aria-label="Effacer">Effacer</button>
+      </div>
+      <p class="hint" id="mic-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="chips" id="examples" aria-label="Exemples"></section>
+
+    <section class="card output-card" id="output-card" aria-live="polite">
+      <div class="out-block" id="out-cuneiform-block">
+        <div class="out-head"><span class="out-label">Cunéiforme</span><button class="mini" data-copy="cuneiform">Copier</button></div>
+        <div class="cuneiform out-cuneiform" id="out-cuneiform" lang="sux-Xsux"></div>
+      </div>
+      <div class="out-block" id="out-phonetic-block">
+        <div class="out-head"><span class="out-label" id="label-phonetic">Phonétique</span>
+          <span class="out-tools">
+            <button class="mini" id="btn-speak" aria-label="Écouter">Écouter</button>
+            <button class="mini" data-copy="phonetic">Copier</button>
+          </span></div>
+        <div class="out-phonetic" id="out-phonetic" lang="sux-Latn"></div>
+      </div>
+      <div class="out-block" id="out-french-block" hidden>
+        <div class="out-head"><span class="out-label">Français</span><button class="mini" data-copy="french">Copier</button></div>
+        <div class="out-french" id="out-french" lang="fr"></div>
+      </div>
+      <div class="out-block" id="out-breakdown-block">
+        <div class="out-head"><span class="out-label">Analyse mot à mot</span></div>
+        <div class="breakdown" id="out-breakdown"></div>
+      </div>
+      <p class="notes" id="out-notes"></p>
+    </section>
+
+    <section class="card" id="sumerian-keyboard" hidden>
+      <div class="out-head"><span class="out-label">Clavier sumérien</span></div>
+      <div class="kbd" id="kbd"></div>
+    </section>
+
+    <section class="card history-card" id="history-card" hidden>
+      <div class="out-head"><span class="out-label">Historique</span><button class="mini" id="btn-clear-history">Vider</button></div>
+      <ul class="history" id="history"></ul>
+    </section>
+  </main>
+
+  <dialog id="about" class="sheet">
+    <form method="dialog" class="sheet-inner">
+      <div class="sheet-head"><h2>À propos</h2><button class="icon-btn" value="close" aria-label="Fermer">✕</button></div>
+      <div class="sheet-body" id="about-body"></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="data/lexicon.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
