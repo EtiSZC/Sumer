@@ -510,3 +510,7 @@ dialog.sheet::backdrop { background: rgba(10, 6, 3, .55); -webkit-backdrop-filte
 .phon-main{font-size:1.15rem;font-style:italic;word-break:break-word}
 .phon-sub{font-size:.85rem;opacity:.75;margin-top:.25rem}
 .tok{display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:baseline}
+
+.out-cuneiform,.phon-main,.phon-sub,.tok,.breakdown{min-width:0;overflow-wrap:anywhere}
+.breakdown{flex-wrap:wrap}
+html,body{overflow-x:hidden}

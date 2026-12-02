@@ -411,7 +411,7 @@
     out.push(vm);
     gloss(verbChunk.x.tok + (verbChunk.aux ? '' : ''), vm, `${verbEntry.fr[0]} — ${asp === 'H' ? 'hamṭu (accompli)' : 'marû (inaccompli/présent-futur)'}${neg ? ', négation' : ''}`);
     if (subjP) breakdown.unshift({ src: subjP.tok, sux: '—', cun: '', gloss: 'sujet pronominal : porté par le verbe (' + effPerson + ')' });
-    if (subject) breakdown.unshift({ src: '(sujet)', sux: '', cun: '', gloss: isTrans ? 'sujet agent → ergatif -e' : 'sujet intransitif → absolutif (sans marque)' });
+
     return out.filter(w => w.length);
   }
 
@@ -463,7 +463,7 @@
     ['-me-en-de3-en', 'cop1pl'], ['-me-en-ze2-en', 'cop2pl'], ['-me-eš', 'cop3pl'], ['-me-en', 'cop1sg'], ['-am3', 'cop3sg'], ['-am', 'cop3sg'],
     ['-ene', 'pl'], ['-ne-ne', 'pl'], ['-hi-a', 'plx'], ['-e-ne', 'pl'],
     ['-ke4', 'gen+erg'], ['-ka', 'gen+loc'], ['-la', 'gen'], ['-ra', 'dat'], ['-še3', 'term'], ['-še', 'term'], ['-ta', 'abl'], ['-da', 'com'], ['-gin7', 'equ'], ['-gin', 'equ'],
-    ['-ĝu10', 'p1sg'], ['-ĝu', 'p1sg'], ['-zu-ne-ne', 'p2pl'], ['-zu', 'p2sg'], ['-a-ne-ne', 'p3pl'], ['-a-ni', 'p3sg'], ['-ani', 'p3sg'], ['-bi', 'p3sg'], ['-me', 'p1pl'],
+    ['-ĝu10', 'p1sg'], ['-mu', 'p1sg'], ['-ĝu', 'p1sg'], ['-zu-ne-ne', 'p2pl'], ['-zu', 'p2sg'], ['-a-ne-ne', 'p3pl'], ['-a-ni', 'p3sg'], ['-ani', 'p3sg'], ['-bi', 'p3sg'], ['-me', 'p1pl'],
     ['-e', 'erg'], ['-a', 'loc'] ];
 
   function readInput(text) {
@@ -476,7 +476,7 @@
           let matched = false;
           for (let L = Math.min(cps.length - i, 6); L >= 1 && !matched; L--) {
             const sub = cps.slice(i, i + L).join(''); const es = byCun.get(sub);
-            if (es) { sy.push(es[0].sux); i += L; matched = true; }
+            if (es) { const pe = es.slice().sort((a, b) => (a.cls === 'n' ? 0 : a.cls === 'v' ? 2 : 1) - (b.cls === 'n' ? 0 : b.cls === 'v' ? 2 : 1))[0]; sy.push(pe.sux.replace(/^-+|-+$/g, '').toLowerCase()); i += L; matched = true; }
           }
           if (!matched) { const sylEntry = Object.entries(SYL).find(([, v]) => v === cps[i]); sy.push(sylEntry ? sylEntry[0] : '?'); i++; }
         }
