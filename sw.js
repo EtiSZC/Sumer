@@ -1,5 +1,5 @@
 /* Sumer — service worker : cache hors-ligne (stale-while-revalidate) */
-const VERSION = 'sumer-v2';
+const VERSION = 'sumer-v3';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'css/styles.css', 'js/engine.js', 'js/speech.js', 'js/app.js',
   'data/lexicon.js', 'data/lexicon-extra.js', 'fonts/NotoSansCuneiform-Regular.ttf', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];

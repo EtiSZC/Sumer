@@ -513,4 +513,5 @@ dialog.sheet::backdrop { background: rgba(10, 6, 3, .55); -webkit-backdrop-filte
 
 .out-cuneiform,.phon-main,.phon-sub,.tok,.breakdown{min-width:0;overflow-wrap:anywhere}
 .breakdown{flex-wrap:wrap}
-html,body{overflow-x:hidden}
+/* Pas d'overflow-x:hidden sur html+body : body devenait un conteneur de défilement qui capturait molette/tactile (page figée). */
+.app{overflow-x:clip}

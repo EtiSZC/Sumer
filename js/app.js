@@ -54,7 +54,7 @@
     const bd = $('#out-breakdown'); bd.innerHTML = '';
     (r.breakdown || []).forEach(b => {
       const d = document.createElement('div'); d.className = 'tok' + (b.unknown ? ' unknown' : '');
-      d.innerHTML = `<span class="tok-src">${esc(b.src)}</span><span class="tok-cun cuneiform">${esc(b.cun || '')}</span><span class="tok-sux">${esc(b.sux || '')}</span><span class="tok-gloss">${esc(b.gloss || '')}</span>`;
+      d.innerHTML = `<span class="tok-src">${esc(b.src)}</span><span class="tok-cun cuneiform" lang="sux-Xsux">${esc(b.cun || '')}</span><span class="tok-sux" lang="sux-Latn">${esc(b.sux || '')}</span><span class="tok-gloss">${esc(b.gloss || '')}</span>`;
       bd.appendChild(d);
     });
     $('#out-breakdown-block').hidden = !(r.breakdown && r.breakdown.length);
@@ -76,9 +76,9 @@
   function renderHistory() {
     const h = JSON.parse(localStorage.getItem('sumer.history') || '[]'); const ul = $('#history'); ul.innerHTML = '';
     $('#history-card').hidden = !h.length;
-    h.forEach(x => { const li = document.createElement('li'); li.tabIndex = 0; li.innerHTML = `${esc(x.text)}<small>${esc(x.out)}</small>`;
+    h.forEach(x => { const li = document.createElement('li'); li.tabIndex = 0; li.setAttribute('role', 'button'); li.innerHTML = `${esc(x.text)}<small>${esc(x.out)}</small>`;
       const go = () => { if (x.dir !== st.dir) setDir(x.dir, true); $('#input').value = x.text; run(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-      li.onclick = go; li.onkeydown = e => { if (e.key === 'Enter') go(); }; ul.appendChild(li); });
+      li.onclick = go; li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; ul.appendChild(li); });
   }
 
   /* événements */
