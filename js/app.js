@@ -99,7 +99,10 @@
   });
   $('#btn-speak').onclick = () => {
     const r = st.last; if (!r) return;
-    if (!SP.speak(st.dir === 'fr-sux' ? r.pron : r.french, 'fr-FR')) toast('Synthèse vocale indisponible');
+    // en fr->sux on lit exactement la ligne « Prononciation » affichée (sans les mots non traduits ⟨…⟩)
+    const line = $('#out-phonetic .phon-sub em');
+    const text = st.dir === 'fr-sux' ? (line ? line.textContent : '').replace(/⟨[^⟩]*⟩\S*/g, ' ').trim() : r.french;
+    if (!SP.speak(text, 'fr-FR')) toast('Synthèse vocale indisponible');
   };
 
   /* clavier sumérien */

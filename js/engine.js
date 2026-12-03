@@ -33,7 +33,13 @@
   function pron(t) { // lecture « à la française » d'une translittération
     return stripDigits(t.toLowerCase()).replace(/\./g, '')
       .replace(/ĝ/g, 'ng').replace(/š/g, 'ch').replace(/ḫ/g, 'kh').replace(/ṣ/g, 's').replace(/ṭ/g, 't')
-      .replace(/u/g, 'ou').replace(/e/g, 'é');
+      .replace(/u/g, 'ou').replace(/e/g, 'é')
+      // orthographe que lit correctement une voix française
+      .replace(/(?<!n)g(?=[éi])/g, 'gu')                       // gi -> gui (g dur)
+      .replace(/ng(?=[éi])/g, 'ngu')
+      .replace(/(a|é|i|ou)(n|m)(?=$|[\s-])/g, '$1$2$2e')      // an -> anne (pas de voyelle nasale)
+      .replace(/ng(?=$|[\s-])/g, 'ngue')
+      .replace(/([dtsp])(?=$|[\s-])/g, '$1e');                // consonne finale prononcée
   }
   function ipa(t) {
     return '/' + stripDigits(t.toLowerCase()).replace(/-/g, '').replace(/ĝ/g, 'ŋ').replace(/š/g, 'ʃ').replace(/ḫ/g, 'x')

@@ -28,6 +28,10 @@
       if (!Speech.synthSupported || !text) return false;
       root.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = 0.8;
+      // choisir explicitement une voix française (sinon certains appareils gardent la voix système)
+      const voices = root.speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang.slice(0, 2)));
+      const voice = voices.find(v => v.lang.replace('_', '-') === lang && v.localService) || voices[0];
+      if (voice) u.voice = voice;
       root.speechSynthesis.speak(u); return true;
     }
   };
