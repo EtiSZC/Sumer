@@ -1911,7 +1911,7 @@ window.SUMER_LEXICON = {
     "salaire"
    ],
    "anim": false,
-   "g": "f"
+   "g": "m"
   },
   {
    "id": "bala",

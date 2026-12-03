@@ -61,6 +61,7 @@
     'pouvoir': { p: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'], f: ['pourrai', 'pourras', 'pourra', 'pourrons', 'pourrez', 'pourront'], pp: 'pu' },
     'vouloir': { p: ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'], f: ['voudrai', 'voudras', 'voudra', 'voudrons', 'voudrez', 'voudront'], pp: 'voulu' },
     'savoir': { p: ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'], f: ['saurai', 'sauras', 'saura', 'saurons', 'saurez', 'sauront'], pp: 'su' },
+    'lire': { p: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'], f: ['lirai', 'liras', 'lira', 'lirons', 'lirez', 'liront'], i: ['lisais', 'lisais', 'lisait', 'lisions', 'lisiez', 'lisaient'], pp: 'lu' },
     'donner': null };
   const PERS = ['1sg', '2sg', '3sg', '1pl', '2pl', '3pl'];
 
@@ -212,7 +213,7 @@
   const VPRE = new Set(['i', 'mu', 'ba', 'bi', 'nu', 'ib', 'al', 'ḫa', 'ḫe', 'ga', 'na', 'ša', 'u', 'in', 'im', 'ni', 'ma', 'bara', 'nam', 'ša', 'ne']);
   const INFIX = new Set(['na', 'ra', 'ma', 'ne', 'ni', 'ba', 'bi', 'da', 'ta', 'še', 'un', 'in', 'an', 'n', 'b', 'e', 'ne', 'ni', 'mu', 'ta', 'ši', 'im', 'ib', 'ib', 'i', 'a']);
   const sdig = p => p.replace(/\d+/g, '');
-  const lookup = (map, mapD, k) => { const d = dkey(k); return (/\d/.test(d) ? (mapD.get(d) || []) : []).concat(map.get(normKey(k)) || []); };
+  const lookup = (map, mapD, k) => { const d = dkey(k); return (mapD.get(d) || []).concat(map.get(normKey(k)) || []); };
   function analyseSumWord(word) {
     const raw = word.replace(/[.,;:!?]/g, '');
     const parts = raw.split('-').filter(Boolean);
@@ -351,6 +352,8 @@
       const pre = /^(il|je)$/.test(sj) && /^[aeiouéèh]/.test(vf) ? (sj === 'je' ? "j’" : sj + ' ') : sj + ' ';
       french = (pre + vf).replace(/^j’ /, 'j’').replace(/ +/g, ' ');
       if (objC) french += ' ' + render(objC);
+      const lost = flat.filter(c => c !== subjC && c !== objC && !['dat', 'term', 'abl', 'com', 'equ', 'loc'].includes(caseTag(c)));
+      if (lost.length) notes.push('ATTENTION, traduction incomplète — non rendu dans la phrase : ' + lost.map(c => c.w.raw + ' (' + render(c) + ')').join(', ') + '.');
       flat.filter(c => c !== subjC && c !== objC && caseTag(c)).forEach(c => { const ct = caseTag(c); const w = { dat: 'à', term: 'vers', abl: 'depuis', com: 'avec', equ: 'comme', loc: 'dans' }[ct]; if (w) { let r = render(c); r = r.replace(/^le /, ct === 'dat' || ct === 'loc' ? 'le ' : 'le '); french += ' ' + (w === 'à' ? r.replace(/^le /, 'au ').replace(/^les /, 'aux ') && (r.startsWith('le ') ? 'au ' + r.slice(3) : r.startsWith('les ') ? 'aux ' + r.slice(4) : 'à ' + r) : w + ' ' + r); } });
       if (vb.asp === 'M') notes.push('Le marû est traduit par le présent ; il peut aussi exprimer le futur ou l’habituel.');
       else notes.push('Le hamṭu est traduit par le passé composé.');

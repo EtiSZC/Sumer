@@ -19,11 +19,16 @@
   const NEG = new Set(['ne', 'n', 'pas', 'jamais', 'plus', 'point', 'rien', 'aucun']);
   const CONJ_B = { et: 'u3', mais: null, ou: null, car: null };
   const isP = t => /^[.,;:!?«»"()…]$/.test(t);
+  // modaux absents du lexique : verbes non traduits, jamais des noms
+  const MODAL = new Set('veux veut voulons voulez veulent voulais voulait voudrais voudrait voudrions voudriez voudraient vouloir peux peut puis pouvons pouvez peuvent pouvais pouvait pourrais pourrait pouvoir dois doit devons devez doivent devais devait devrais devrait devoir faut fallait faudrait'.split(' '));
+  // mots courants qui, avec une majuscule en début de phrase, ne sont pas des noms propres
+  const NOT_NAME = new Set([...MODAL, ...'merci salut oui non voici voilà où quand comment pourquoi combien quel quelle si alors donc puis aussi très trop quelqu quelque chaque tout toute tous toutes certains plusieurs aucun personne désolé pardon svp'.split(' ')]);
 
   /* ---------- index français ---------- */
   const F = new Map(), F2 = new Map(); let maxLen = 1;
   const push = (m, k, v) => { (m.get(k) || m.set(k, []).get(k)).push(v); };
-  function reg(form, cand) {
+  function reg(form, cand, rank) {
+    if (rank) cand = { ...cand, rank };
     form = form.toLowerCase().replace(/’/g, "'").trim(); if (!form) return;
     push(F, form, cand); push(F2, deacc(form), cand);
     maxLen = Math.max(maxLen, form.split(' ').length);
@@ -49,16 +54,17 @@
     if (!e.builtin && e.cls === 'v' && e.fr.some(x => SKIP.has(x))) { e.fr = e.fr.filter(x => !SKIP.has(x)); delete e.frForms; delete e.frPres; delete e.frFut; delete e.frImpf; delete e.frPP; if (!e.fr.length) continue; }
     e.fr.forEach((lem, idx) => {
       const L = lem.toLowerCase();
+      const R = (f, c) => reg(f, c, idx);
       switch (e.cls) {
-        case 'n': reg(L, { e, k: 'n', pl: false }); reg(pluralFr(L, idx === 0 ? e : null), { e, k: 'n', pl: true }); break;
-        case 'adj': for (const g of ['m', 'f']) for (const pl of [false, true]) reg(adjForm({ ...e, fr: [L] }, g, pl), { e, k: 'adj', pl, g }); break;
+        case 'n': R(L, { e, k: 'n', pl: false }); R(pluralFr(L, idx === 0 ? e : null), { e, k: 'n', pl: true }); break;
+        case 'adj': for (const g of ['m', 'f']) for (const pl of [false, true]) R(adjForm({ ...e, fr: [L] }, g, pl), { e, k: 'adj', pl, g }); break;
         case 'v': {
           const refl = /^(se |s')/.test(L); const base = L.replace(/^(se |s')/, '');
           const parts = base.split(' '); const head = parts[0], rest = parts.slice(1).join(' ');
-          for (const [tn, p, f] of verbForms(head, e, idx === 0)) reg(rest ? f + ' ' + rest : f, { e, k: 'v', tense: tn, p, refl });
-          if (idx === 0 && !rest) { (e.frForms || []).forEach(f => reg(f, { e, k: 'v', tense: 'form', refl })); (e.frPres || []).forEach((f, i) => reg(f, { e, k: 'v', tense: 'pres', p: i, refl })); (e.frFut || []).forEach((f, i) => reg(f, { e, k: 'v', tense: 'fut', p: i, refl })); (e.frImpf || []).forEach((f, i) => reg(f, { e, k: 'v', tense: 'impf', p: i, refl })); }
+          for (const [tn, p, f] of verbForms(head, e, idx === 0)) R(rest ? f + ' ' + rest : f, { e, k: 'v', tense: tn, p, refl });
+          if (idx === 0 && !rest) { (e.frForms || []).forEach(f => R(f, { e, k: 'v', tense: 'form', refl })); (e.frPres || []).forEach((f, i) => R(f, { e, k: 'v', tense: 'pres', p: i, refl })); (e.frFut || []).forEach((f, i) => R(f, { e, k: 'v', tense: 'fut', p: i, refl })); (e.frImpf || []).forEach((f, i) => R(f, { e, k: 'v', tense: 'impf', p: i, refl })); }
           break; }
-        default: reg(L, { e, k: e.cls });
+        default: R(L, { e, k: e.cls });
       }
     });
   }
@@ -67,9 +73,12 @@
 
   /* ---------- tokenisation ---------- */
   function tokenize(s) {
-    s = s.replace(/[’`]/g, "'").replace(/\b(qu|jusqu|lorsqu|puisqu|quoiqu)'/gi, '$1 ').replace(/\b([ldjmtscn])'(?=\S)/gi, '$1 ')
+    s = s.replace(/[’`]/g, "'").replace(/(^|\s)est[- ]ce (que\s+|qu')/gi, (m, a) => a) // « est-ce que » : simple marque de question
+      .replace(/\b(qu|jusqu|lorsqu|puisqu|quoiqu)'/gi, '$1 ').replace(/\b([ldjmtscn])'(?=\S)/gi, '$1 ')
       .replace(/\b(du)\b/gi, 'de le').replace(/\b(au)\b/gi, 'à le').replace(/\b(aux)\b/gi, 'à les')
-      .replace(/[.,;:!?«»"()…]/g, ' $& ');
+      .replace(/[.,;:!?«»"()…]/g, ' $& ')
+      // inversions et impératifs : « vas-tu », « y a-t-il », « donne-moi » (sauf mot composé connu)
+      .replace(/\S+-\S+/g, w => F.has(w.toLowerCase()) ? w : w.replace(/(?:-t)?-(je|tu|il|elle|on|nous|vous|ils|elles|moi|toi|le|la|les|lui|leur|ce)(?![\p{L}-])/giu, ' $1'));
     return s.split(/\s+/).filter(Boolean).map(w => ({ w, l: w.toLowerCase() }));
   }
 
@@ -79,6 +88,11 @@
     const items = [];
     for (let i = 0; i < toks.length;) {
       let done = false;
+      // « il y a » : existentiel
+      if (toks[i].l === 'y' && toks[i + 1] && /^(a|avait|aura)$/.test(toks[i + 1].l)) {
+        if (items.length && items[items.length - 1].l === 'il') items.pop();
+        items.push({ k: 'v', tok: 'il y ' + toks[i + 1].w, cand: { e: { builtin: 'exist', fr: ['il y a'], sux: 'ĝál' }, tense: 'pres', p: 2 } }); i += 2; continue;
+      }
       // expressions figées
       for (let L = Math.min(maxLen, toks.length - i); L >= 2 && !done; L--) {
         const key = toks.slice(i, i + L).map(t => t.l).join(' ');
@@ -107,14 +121,17 @@
     if (BUILTIN_PREP[l]) return { k: 'prep', tok: t.w, key: BUILTIN_PREP[l], l };
     if (c) return { k: 'cands', cands: c, tok: t.w, pos: i };
     if (CONJ_B[l] !== undefined) return { k: 'conj', tok: t.w, l };
-    if (/^[A-ZÀ-ÖØ-Þ]/.test(t.w)) return { k: 'pn', tok: t.w };
+    if (/^[A-ZÀ-ÖØ-Þ]/.test(t.w) && !NOT_NAME.has(l)) return { k: 'pn', tok: t.w };
     return { k: 'unk', tok: t.w };
   }
   const first = (c, ks) => c.find(x => ks.includes(x.k));
   function resolve(items) {
     items.forEach((it, i) => {
+      if (it.k === 'unk') { const pv = items[i - 1]; if (MODAL.has(it.tok.toLowerCase()) || pv && (pv.k === 'subj' || pv.k === 'neg' && /^ne?$/i.test(pv.tok))) it.k = 'uverb'; return; }
       if (it.k !== 'cands') return;
-      const prev = items[i - 1], next = items[i + 1], c = it.cands;
+      // à catégorie égale, préférer l'entrée dont ce mot est le sens principal
+      const q = {}; it.cands.forEach(x => (q[x.k] = q[x.k] || []).push(x)); Object.values(q).forEach(l => l.sort((a, b) => !!a.rank - !!b.rank));
+      const prev = items[i - 1], c = it.cands.map(x => q[x.k].shift());
       let pick = null;
       const nominal = prev && ['det', 'poss', 'num'].includes(prev.k);
       if (nominal) pick = first(c, ['n', 'adj']);
@@ -162,7 +179,8 @@
           const prevNominal = prev && ['n', 'adj', 'pn', 'unk', 'pron'].includes(prev.k);
           const isDe = it.key === 'de' || (it.e && it.e.fr && it.e.fr.includes('de') && it.e.fr.length === 1);
           if (isDe) {
-            if (prev && prev.k === 'v') { flush(); break; } // partitif : « manger de l'eau »
+            let j = i - 1; while (items[j] && ['neg', 'adv', 'subj'].includes(items[j].k)) j--;
+            if (items[j] && ['v', 'uverb'].includes(items[j].k)) { flush(); break; } // partitif : « manger de l'eau »
             if (prevNominal) { flush(); if (lastNP) genParent = lastNP; pend = null; break; }
             flush(); pend = { case: 'abl' }; break;
           }
@@ -262,12 +280,19 @@
         else if (c.t === 'adv' || c.t === 'dem' || c.t === 'int' || c.t === 'pron') { const e = c.it.e || (c.it.cand && c.it.cand.e); if (e) { out.push([M(e.sux, stemCun(e))]); bd.push({ src: c.it.tok, sux: subscript(e.sux), cun: stemCun(e), gloss: e.fr[0] }); } }
         else if (c.t === 'conj') { const e = c.it.e; const w = e ? [M(e.sux, stemCun(e))] : (c.it.l === 'et' ? [M('u3', S.u3)] : null); if (w && !firstW) { out.push(w); bd.push({ src: c.it.tok, sux: subscript(renderWord(w)), cun: wordC(w), gloss: 'conjonction' }); } }
         else if (c.t === 'prep') { /* préposition isolée */ }
-        else if (c.t === 'unk') { out.push(gapWord(c.it.tok, notes, bd, miss)); }
+        else if (c.t === 'unk' || c.t === 'uverb') { out.push(gapWord(c.it.tok, notes, bd, miss)); }
         firstW = false;
       }
       return out;
     }
     const V = chunks[mainI]; const ve = V.it.cand.e;
+    const unkVerbs = () => chunks.filter(c => c.t === 'uverb').forEach(c => out.push(gapWord(c.it.tok, notes, bd, miss)));
+    if (ve.builtin === 'exist') {
+      for (const c of chunks) if (c.t === 'np') { const w = npWords(c, ctx); if (w) { if (c.case) addCase(w, normCase(c.case, false), ctx); out.push(...w); } }
+      const vw = [M(neg ? 'nu' : 'i3', neg ? S.nu : S.i3), M('-ĝal2', '𒅅')]; unkVerbs(); out.push(vw);
+      bd.push({ src: V.it.tok, sux: subscript(renderWord(vw)), cun: wordC(vw), gloss: 'il y a = « exister » (ĝál)' + (neg ? ', négation nu-' : '') });
+      return out;
+    }
     const isBe = ve.builtin === 'be', isHave = ve.builtin === 'have';
     // verbes à l'infinitif enchaînés (complément)
     const chain = vIdxs.filter(i => i > mainI && ['inf'].includes(chunks[i].it.cand.tense));
@@ -301,9 +326,11 @@
 
     /* ---- être / avoir ---- */
     if (isBe || isHave) {
+      unkVerbs();
+      if (neg) notes.add('ATTENTION : la négation n’est pas rendue avec « être » / « avoir » ; la phrase sumérienne est affirmative.');
       const pred = bare.filter(c => c !== subject);
       if (isHave) {
-        const o = object || pred[0]; const pk = subjP ? subjP.it.p : person;
+        const o = pred.find(c => !c.case && chunks.indexOf(c) > mainI) || object || pred[0]; const pk = subjP ? subjP.it.p : person;
         if (o) { const w = npWords(o, ctx); if (w) { w[0].push(M('-' + POSS[pk][0], POSS[pk][1])); out.push(...w); } }
         const g = entries.find(e => e.cls === 'v' && e.sux === 'ĝál') || { sux: 'ĝál', cun: '𒅅' };
         const vw = [M('i3', S.i3), M(g.sux, g.cun || '𒅅')]; out.push(vw);
@@ -358,6 +385,7 @@
     const datP = pps.some(c => normCase(c.case, anim(c)) === 'dat') ? '3sg' : datClit ? '3sg' : (clitObj.find(c => ['1sg', '2sg'].includes(c.it.p)) && ve.objCase === 'dat' ? clitObj.find(c => ['1sg', '2sg'].includes(c.it.p)).it.p : null);
     const eff = subject ? (subject.pl ? '3pl' : '3sg') : person;
     const vw = verbWord(ve, asp, eff, trans, neg, datP);
+    unkVerbs();
     out.push(vw); att(ve, notes);
     const sj = subjP ? subjP.it.tok + ' = ' + eff : '';
     bd.push({ src: V.it.tok, sux: subscript(renderWord(vw)), cun: wordC(vw), gloss: `${ve.fr[0]} — ${asp === 'H' ? 'hamṭu (accompli)' : 'marû (inaccompli : présent/futur)'}${neg ? ', négation nu-' : ''}${sj ? ' ; sujet ' + sj + ' porté par le verbe' : ''}`, approx: ve.att === 'recon' });
@@ -365,10 +393,20 @@
   }
   const sylcun = t => K.sylCun(t);
 
+  /* ---------- contrôle des mots perdus ---------- */
+  const GRAM = new Set('le la les l un une des ce cet cette ces c je j tu il elle on nous vous ils elles me m te t se s à de d dans en sur chez vers pour avec depuis par comme jusqu et ne n pas y mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs'.split(' '));
+  function lostWords(toks, bd, aux) {
+    const have = new Map(); const add = s => tokenize(s).forEach(t => have.set(t.l, (have.get(t.l) || 0) + 1));
+    bd.forEach(b => { if (!/\(élément nominal\)/.test(b.src)) add(b.src); });
+    aux.forEach(add);
+    return toks.filter(t => { if (isP(t.l)) return false; const n = have.get(t.l); if (n) { have.set(t.l, n - 1); return false; } return !GRAM.has(t.l); }).map(t => t.w);
+  }
+
   /* ---------- API ---------- */
   function translate(text) {
     const toks = tokenize(text);
     const notes = new Set(), bd = [], miss = new Set(); const ctx = { notes, bd, miss };
+    const aux = []; // auxiliaires absorbés par le passé composé
     // phrase entière
     const whole = toks.filter(t => !isP(t.l)).map(t => t.l).join(' ');
     const ex = PH.find(p => p.frs.includes(whole));
@@ -388,14 +426,17 @@
           if (a.k === 'v' && a.cand.e.builtin && a.cand.p !== undefined && a.cand.tense === 'pres') {
             let j = i + 1; while (items[j] && ['neg', 'subj', 'clit', 'adv'].includes(items[j].k)) j++;
             const b = items[j];
-            if (b && b.k === 'v' && b.cand.tense === 'pp') { b.cand = { ...b.cand, tense: 'past', p: a.cand.p }; items.splice(i, 1); i--; }
-            else if (b && b.cands) { const pp = b.cands.find(h => h.k === 'v' && h.tense === 'pp'); if (pp) { Object.assign(b, { k: 'v', cand: { ...pp, tense: 'past', p: a.cand.p } }); items.splice(i, 1); i--; } }
+            if (b && b.k === 'v' && b.cand.tense === 'pp') { aux.push(a.tok); b.cand = { ...b.cand, tense: 'past', p: a.cand.p }; items.splice(i, 1); i--; }
+            else if (b && b.cands) { const pp = b.cands.find(h => h.k === 'v' && h.tense === 'pp'); if (pp) { aux.push(a.tok); Object.assign(b, { k: 'v', cand: { ...pp, tense: 'past', p: a.cand.p } }); items.splice(i, 1); i--; } }
           }
         }
         const cks = chunk(items, notes);
         words.push(...clauseWords(cks, ctx));
       }
     }
+    // aucun mot ne doit disparaître en silence
+    const lost = lostWords(toks, bd, aux);
+    if (lost.length) notes.add('ATTENTION, traduction incomplète — mots non rendus : ' + lost.join(', ') + '.');
     const wt = words.map(renderWord);
     const translit = subscript(wt.join(' '));
     if (miss.size) notes.add('Mots absents du lexique, laissés entre ⟨ ⟩ : ' + [...miss].join(', ') + '.');
@@ -404,7 +445,7 @@
     return {
       dir: 'fr-sux', cuneiform: words.map(wordC).join(' ').trim(), translit,
       pron: wt.map(t => /^⟨/.test(t) ? t : pron(t)).join(' '), ipa: wt.map(t => /^⟨/.test(t) ? t : ipa(t)).join(' '),
-      breakdown: bd, notes: [...notes], missing: [...miss]
+      breakdown: bd, notes: [...notes].sort((a, b) => b.startsWith('ATTENTION') - a.startsWith('ATTENTION')), missing: [...miss]
     };
   }
   root.SumerFr2Sux = { translate, _F: F };

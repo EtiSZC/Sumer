@@ -303,7 +303,7 @@ button { font: inherit; color: inherit; }
 .out-block:nth-child(3) { animation-delay: .1s; }
 .out-block:nth-child(4) { animation-delay: .15s; }
 
-.out-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; min-height: 44px; }
+.out-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; min-height: 44px; }
 .out-tools { display: inline-flex; gap: 6px; }
 .out-label {
   font-size: .8rem;
