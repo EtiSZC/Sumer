@@ -31,7 +31,8 @@
 
   /* ---------- phonétique ---------- */
   function pron(t) { // lecture « à la française » d'une translittération
-    return stripDigits(t.toLowerCase()).replace(/\./g, '')
+    return stripDigits(t.toLowerCase().normalize('NFC')).replace(/\./g, '')
+      .replace(/[áà]/g, 'a').replace(/[éè]/g, 'e').replace(/[íì]/g, 'i').replace(/[úù]/g, 'u')
       .replace(/ĝ/g, 'ng').replace(/š/g, 'ch').replace(/ḫ/g, 'kh').replace(/ṣ/g, 's').replace(/ṭ/g, 't')
       .replace(/u/g, 'ou').replace(/e/g, 'é')
       // orthographe que lit correctement une voix française
