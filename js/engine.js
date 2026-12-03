@@ -38,8 +38,8 @@
       .replace(/(?<!n)g(?=[éi])/g, 'gu')                       // gi -> gui (g dur)
       .replace(/ng(?=[éi])/g, 'ngu')
       .replace(/(a|é|i|ou)(n|m)(?=$|[\s-])/g, '$1$2$2e')      // an -> anne (pas de voyelle nasale)
-      .replace(/ng(?=$|[\s-])/g, 'ngue')
-      .replace(/([dtsp])(?=$|[\s-])/g, '$1e');                // consonne finale prononcée
+      .replace(/g(?=$|[\s-])/g, 'gue')                         // sig -> sigue (sinon épelé comme un sigle)
+      .replace(/([bdfhklprstvz])(?=$|[\s-])/g, '$1e');         // toute consonne finale est prononcée
   }
   function ipa(t) {
     return '/' + stripDigits(t.toLowerCase()).replace(/-/g, '').replace(/ĝ/g, 'ŋ').replace(/š/g, 'ʃ').replace(/ḫ/g, 'x')
