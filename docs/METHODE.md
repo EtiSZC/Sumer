@@ -18,7 +18,7 @@ Demande : une PWA professionnelle, responsive, traduisant français ⇄ sumérie
 Les agents travaillaient en parallèle avec une propriété de fichiers disjointe et un contrat de schéma (champs du lexique, classes CSS) défini à l'avance.
 
 ## 3. Le moteur de traduction
-**FR → SUX** : tokenisation (élisions) → reconnaissance d'expressions figées → lemmatisation française (pluriels, féminins, conjugaisons régulières + irrégulières) → regroupement en groupes nominaux/prépositionnels → réordonnancement SOV → morphologie sumérienne (ergatif -e, génitif -ak, datif -ra, locatif -a, terminatif -šè, ablatif -ta, comitatif -da, équatif -gin₇, pluriel -ene / -ḫi-a, possessifs, copule -am₃/-me-en, chaîne verbale simplifiée hamṭu/marû avec suffixes de personne) → rendu cunéiforme (logogrammes du lexique + signes syllabiques pour la morphologie) et phonétique. « Avoir » est rendu par la tournure sumérienne réelle (possessif + ĝál « exister »). Les noms propres inconnus sont épelés avec un syllabaire de secours et signalés.
+**FR → SUX** : tokenisation (élisions) → reconnaissance d'expressions figées → lemmatisation française (pluriels, féminins, conjugaisons régulières + irrégulières) → regroupement en groupes nominaux/prépositionnels → réordonnancement SOV → morphologie sumérienne (ergatif -e, génitif -ak, datif -ra, locatif -a, terminatif -šè, ablatif -ta, comitatif -da, équatif -gin₇, pluriel -ene / -ḫi-a, possessifs, copule -am₃/-me-en, chaîne verbale simplifiée hamṭu/marû avec suffixes de personne) → rendu cunéiforme (logogrammes du lexique + signes syllabiques pour la morphologie) et phonétique. « Avoir » est rendu par la tournure sumérienne réelle (possessif + ĝál « exister »). Les noms propres inconnus sont épelés avec un syllabaire de secours et signalés ; un mot commun absent du lexique reste entre ⟨ ⟩, jamais transcrit phonétiquement.
 **SUX → FR** : lecture du cunéiforme (plus longue correspondance) ou de la translittération (normalisation sh→š, indices) → analyse morphologique (préfixes verbaux, radicaux, suffixes) → génération française (accords, passé composé/présent, prépositions).
 
 ## 4. Qualité et vérifications
@@ -27,7 +27,14 @@ Les agents travaillaient en parallèle avec une propriété de fichiers disjoint
 - Rendu mobile vérifié par capture Chrome headless.
 
 ## 5. Limites assumées
-Lexique d'environ 290 entrées, grammaire simplifiée, certains signes marqués « à vérifier » dans les notes du lexique, phrases modernes reconstruites. L'outil est **pédagogique**, pas philologique.
+Lexique d'environ 1 160 entrées (couverture encore partielle), grammaire simplifiée, certains signes marqués « à vérifier » dans les notes du lexique, phrases modernes reconstruites. L'outil est **pédagogique**, pas philologique.
 
 ## 6. Publication
 Dépôt GitHub `Sumer`, branche `main`, GitHub Pages servi depuis la racine (`.nojekyll`).
+
+## 7. Renforcement linguistique (2ᵉ itération)
+Retour utilisateur : des mots connus en sumérien (« aimer » = *ki aĝ₂*) étaient transcrits phonétiquement.
+- Cinq sous-agents sumérologues par domaine (`data/lex-*.js`, contrat : `docs/LEXIQUE_SCHEMA.md`), avec le glossaire **ePSD2** et la liste de signes **OGSL** quand ils y ont eu accès (le premier lot de verbes et une partie des formules reposent sur les connaissances du modèle, à vérifier).
+- Moteur français → sumérien réécrit (`js/fr2sux.js`) : verbes composés, verbes pronominaux, infinitif complément, locutions, cas régis par le verbe.
+- Signes corrigés après contrôle OGSL (-am₃, -gin₇, -še₃, kam, de₃…).
+- Seconde vague d'extension et domaine « nature » interrompus par une limite d'usage : couverture à compléter. Aucun relecteur sumérologue humain n'a validé le lexique.

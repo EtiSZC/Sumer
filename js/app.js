@@ -53,12 +53,12 @@
     }
     const bd = $('#out-breakdown'); bd.innerHTML = '';
     (r.breakdown || []).forEach(b => {
-      const d = document.createElement('div'); d.className = 'tok' + (b.unknown ? ' unknown' : '');
-      d.innerHTML = `<span class="tok-src">${esc(b.src)}</span><span class="tok-cun cuneiform" lang="sux-Xsux">${esc(b.cun || '')}</span><span class="tok-sux" lang="sux-Latn">${esc(b.sux || '')}</span><span class="tok-gloss">${esc(b.gloss || '')}</span>`;
+      const d = document.createElement('div'); d.className = 'tok' + (b.unknown ? ' unknown' : '') + (b.approx ? ' approx' : '');
+      d.innerHTML = `<span class="tok-src">${esc(b.src)}</span><span class="tok-cun cuneiform" lang="sux-Xsux">${esc(b.cun || '')}</span><span class="tok-sux" lang="sux-Latn">${esc(b.sux || '')}</span><span class="tok-gloss">${esc(b.gloss || '')}</span>${b.approx ? '<span class="tok-flag">≈ approximatif</span>' : ''}`;
       bd.appendChild(d);
     });
     $('#out-breakdown-block').hidden = !(r.breakdown && r.breakdown.length);
-    $('#out-notes').textContent = (r.notes || []).join(' ');
+    $('#out-notes').innerHTML = (r.notes || []).map(n => `<span class="note">${esc(n)}</span>`).join('');
   }
 
   let timer;
@@ -128,7 +128,7 @@
     $('#about-body').innerHTML = `
 <h3>Sumer</h3><p>Traducteur approximatif <b>français ⇄ sumérien</b>, fonctionnant entièrement hors-ligne. Lexique : <b>${E.stats.entries}</b> entrées, <b>${E.stats.phrases}</b> expressions.</p>
 <h3>Comment ça marche</h3><p>Le texte français est analysé (lemmes, conjugaison, groupes nominaux), puis reconstruit selon la grammaire sumérienne : ordre <b>sujet–objet–verbe</b>, ergatif <code>-e</code>, génitif <code>-ak</code>, datif <code>-ra</code>, locatif <code>-a</code>, terminatif <code>-šè</code>, ablatif <code>-ta</code>, comitatif <code>-da</code>, copule <code>-am₃</code>. Les signes sont ceux du bloc Unicode <i>Cuneiform</i>.</p>
-<h3>Limites</h3><p>Le sumérien est une langue isolat, éteinte, au vocabulaire limité à ce qui est attesté. Les phrases modernes sont <b>reconstruites</b> : la traduction est pédagogique, pas philologique. La chaîne verbale est volontairement simplifiée.</p>
+<h3>Limites</h3><p>Le sumérien est une langue isolat, éteinte, au vocabulaire limité à ce qui est attesté. Les phrases modernes sont <b>reconstruites</b> : la traduction est pédagogique, pas philologique. La chaîne verbale est volontairement simplifiée. Un mot absent du lexique reste entre ⟨ ⟩ ; « ≈ » signale une forme reconstruite. Sources principales : ePSD2 et OGSL (ORACC).</p>
 <h3>Dictée</h3><p>La dictée utilise la reconnaissance vocale de votre navigateur (souvent via un service en ligne).</p>`;
     $('#about').showModal();
   };

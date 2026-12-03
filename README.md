@@ -12,7 +12,7 @@ Application web progressive, mobile-first et utilisable hors-ligne, qui traduit 
 - Zéro dépendance, zéro build : HTML/CSS/JS purs.
 
 ## Limites (à lire)
-Le sumérien est une langue éteinte et isolat. Le lexique (≈ 290 entrées) ne couvre qu'un vocabulaire attesté courant ; les phrases modernes sont reconstruites et la chaîne verbale est simplifiée. Voir [docs/LINGUISTIQUE.md](docs/LINGUISTIQUE.md). Les mots inconnus sont transcrits phonétiquement et signalés.
+Le sumérien est une langue éteinte et isolat. Le lexique (≈ 1 160 entrées et 131 expressions, tirées en grande partie d'ePSD2 et d'OGSL) reste partiel ; les phrases modernes sont reconstruites et la chaîne verbale est simplifiée. Voir [docs/LINGUISTIQUE.md](docs/LINGUISTIQUE.md). Un mot absent du lexique n'est **pas** transcrit phonétiquement : il reste visible entre ⟨ ⟩. Seuls les noms propres inconnus sont épelés. Les formes reconstruites sont marquées « ≈ ».
 
 ## Documentation
 - [docs/METHODE.md](docs/METHODE.md) — comment ce projet a été conçu et réalisé.

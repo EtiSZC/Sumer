@@ -486,7 +486,7 @@ window.SUMER_LEXICON = {
    "id": "tush",
    "cls": "v",
    "sux": "tuš",
-   "cun": "𒂉",
+   "cun": "𒆪",
    "fr": [
     "s'asseoir",
     "habiter",
@@ -534,7 +534,7 @@ window.SUMER_LEXICON = {
    "id": "tum2",
    "cls": "v",
    "sux": "tum₂",
-   "cun": "𒌈",
+   "cun": "𒁺",
    "fr": [
     "apporter",
     "emporter"
@@ -603,7 +603,7 @@ window.SUMER_LEXICON = {
    "id": "gu7",
    "cls": "v",
    "sux": "gu₇",
-   "cun": "𒆪",
+   "cun": "𒅥",
    "fr": [
     "manger",
     "consommer"
@@ -921,7 +921,7 @@ window.SUMER_LEXICON = {
    "id": "e3",
    "cls": "v",
    "sux": "e₃",
-   "cun": "𒌓",
+   "cun": "𒌓𒁺",
    "fr": [
     "sortir",
     "faire sortir"
@@ -1032,7 +1032,7 @@ window.SUMER_LEXICON = {
    "id": "dab5",
    "cls": "v",
    "sux": "dab₅",
-   "cun": "𒁳",
+   "cun": "𒆪",
    "fr": [
     "saisir",
     "prendre",
@@ -1835,7 +1835,7 @@ window.SUMER_LEXICON = {
    "id": "sh",
    "cls": "post",
    "sux": "-šè",
-   "cun": "𒊺",
+   "cun": "𒂠",
    "fr": [
     "vers",
     "pour",
@@ -1866,7 +1866,7 @@ window.SUMER_LEXICON = {
    "id": "gin7",
    "cls": "post",
    "sux": "-gin₇",
-   "cun": "𒄁",
+   "cun": "𒁶",
    "fr": [
     "comme",
     "semblable à (équatif)"
@@ -1876,7 +1876,7 @@ window.SUMER_LEXICON = {
    "id": "kam",
    "cls": "post",
    "sux": "-kam",
-   "cun": "𒆚",
+   "cun": "𒄰",
    "fr": [
     "(ordinal)",
     "(copule)"
@@ -3980,7 +3980,7 @@ window.SUMER_LEXICON = {
     "pour la vie du roi"
    ],
    "sux": "nam-ti lugal-la-šè",
-   "cun": "𒉆𒋾𒈗𒆷𒊺",
+   "cun": "𒉆𒋾𒈗𒆷𒂠",
    "note": "Formule de dédicace attestée (nam-ti-… -šè « pour la vie de … »), construction adaptée."
   },
   {
@@ -4054,7 +4054,7 @@ window.SUMER_LEXICON = {
     "comment vas-tu"
    ],
    "sux": "za-e a-na-gin₇ me-en",
-   "cun": "𒍝𒂊𒀀𒈾𒄁𒈨𒂗",
+   "cun": "𒍝𒂊𒀀𒈾𒁶𒈨𒂗",
    "note": "Reconstruit : « comment es-tu ? », aucune attestation."
   },
   {
@@ -4094,7 +4094,7 @@ window.SUMER_LEXICON = {
     "s'il te plaît"
    ],
    "sux": "nam-ti-zu-šè",
-   "cun": "𒉆𒋾𒍪𒊺",
+   "cun": "𒉆𒋾𒍪𒂠",
    "note": "Reconstruit : « pour ta vie »."
   },
   {
@@ -4234,7 +4234,7 @@ window.SUMER_LEXICON = {
     "pour toujours"
    ],
    "sux": "u₄ sud-ra₂-šè",
-   "cun": "𒌓𒋤𒊏𒊺",
+   "cun": "𒌓𒋤𒊏𒂠",
    "note": "Attesté (u₄ sud-ra₂-šè « pour des jours lointains »)."
   },
   {
@@ -4259,7 +4259,7 @@ window.SUMER_LEXICON = {
     "pour la maison"
    ],
    "sux": "e₂-šè",
-   "cun": "𒂍𒊺",
+   "cun": "𒂍𒂠",
    "note": "Reconstruit (terminatif -šè)."
   },
   {
@@ -4292,7 +4292,7 @@ window.SUMER_LEXICON = {
     "comme un dieu"
    ],
    "sux": "dingir-gin₇",
-   "cun": "𒀭𒄁",
+   "cun": "𒀭𒁶",
    "note": "Reconstruit (équatif -gin₇) ; signe gin₇ à vérifier."
   },
   {

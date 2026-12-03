@@ -515,3 +515,7 @@ dialog.sheet::backdrop { background: rgba(10, 6, 3, .55); -webkit-backdrop-filte
 .breakdown{flex-wrap:wrap}
 /* Pas d'overflow-x:hidden sur html+body : body devenait un conteneur de défilement qui capturait molette/tactile (page figée). */
 .app{overflow-x:clip}
+
+.tok.approx{border-style:dashed;border-width:1px;border-color:currentColor}
+.tok-flag{font-size:.75rem;width:100%}
+.notes .note{display:block;margin-top:.35rem}
