@@ -404,8 +404,12 @@
 
   /* ---------- API ---------- */
   function translate(text) {
-    const toks = tokenize(text);
+    // « le long de » : aucune locution attestée dans le lexique -> locatif -a (approximation signalée)
+    const longRe = /\b(?:le|au) long (du |des |de l['’]|de la |de |d['’])/gi;
+    const along = longRe.test(text);
+    const toks = tokenize(text.replace(longRe, (m, d) => 'dans ' + (/^du/i.test(d) ? 'le ' : /^des/i.test(d) ? 'les ' : d.replace(/^de |^d['’]/i, '').replace(/^de l/i, 'l'))));
     const notes = new Set(), bd = [], miss = new Set(); const ctx = { notes, bd, miss };
+    if (along) { notes.add('« le long de » : pas d’équivalent attesté dans le lexique ; rendu approximativement par le locatif -a (« à, dans »).'); }
     const aux = []; // auxiliaires absorbés par le passé composé
     // phrase entière
     const whole = toks.filter(t => !isP(t.l)).map(t => t.l).join(' ');
